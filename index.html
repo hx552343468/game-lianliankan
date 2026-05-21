@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#a7c26d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>连连看</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="screen">
+    <section id="startScreen" class="start-screen" aria-label="开始界面">
+      <button id="startBtn" class="start-button" type="button" aria-label="开始游戏">
+        <img class="start-button__image" src="./assets/ui/start-button.png" alt="开始游戏" />
+      </button>
+    </section>
+
+    <div id="gameScreen" class="game-screen hidden" aria-hidden="true">
+    <header class="hud">
+      <div class="hud__center">
+        <div class="hud__title-row">
+          <div class="level-display" aria-label="关卡展示图">
+            <img class="level-display__image" src="./assets/ui/level-banner.png" alt="关卡展示图" />
+            <div class="level-chip">
+              <span class="level-chip__icon">▶</span>
+              <strong id="levelName">第 1 关</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </header>
+
+    <main class="stage">
+      <section class="board-panel">
+        <div class="board-panel__head">
+          <span class="board-panel__count" id="pairsLeft">剩余 0 对</span>
+          <span class="level-timer" id="levelTimer" aria-label="当前关卡倒计时">01:00</span>
+        </div>
+
+        <div class="board-wrap">
+          <svg id="pathLayer" class="path-layer" aria-hidden="true"></svg>
+          <div id="board" class="board" role="grid" aria-label="连连看棋盘"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="tools">
+      <div class="tools-bar" aria-label="底部功能区">
+        <img class="tools-bar__image" src="./assets/ui/tools-bar.png" alt="底部功能栏" />
+        <button class="tools-hotspot tools-hotspot--1" id="hintBtn" type="button" aria-label="提示"></button>
+        <button class="tools-hotspot tools-hotspot--2" id="shuffleBtn" type="button" aria-label="洗牌"></button>
+        <button class="tools-hotspot tools-hotspot--3" id="timeBtn" type="button" aria-label="加时"></button>
+        <button class="tools-hotspot tools-hotspot--4" id="restartBtn" type="button" aria-label="重开"></button>
+      </div>
+    </footer>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal__panel">
+      <p id="modalBadge" class="modal__badge">通关成功</p>
+      <h2 id="modalTitle">继续下一关</h2>
+      <p id="modalDesc">准备好后继续挑战。</p>
+      <div class="modal__actions">
+        <button id="modalPrimary" type="button">下一关</button>
+        <button id="modalSecondary" type="button">再来一局</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./game.js"></script>
+</body>
+</html>
